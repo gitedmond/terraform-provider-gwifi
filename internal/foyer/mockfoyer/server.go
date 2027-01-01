@@ -218,10 +218,10 @@ func (s *Server) handleGroups(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.mu.Lock()
-	g := s.Group
+	payload, _ := json.Marshal(foyer.GroupsResponse{Groups: []foyer.Group{s.Group}})
 	s.mu.Unlock()
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(foyer.GroupsResponse{Groups: []foyer.Group{g}})
+	_, _ = w.Write(payload)
 }
 
 func (s *Server) handleGroupSub(w http.ResponseWriter, r *http.Request) {
@@ -230,10 +230,10 @@ func (s *Server) handleGroupSub(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasSuffix(r.URL.Path, "/stations") {
 		s.mu.Lock()
-		sts := append([]foyer.Station(nil), s.Stations...)
+		payload, _ := json.Marshal(foyer.StationsResponse{Stations: s.Stations})
 		s.mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(foyer.StationsResponse{Stations: sts})
+		_, _ = w.Write(payload)
 		return
 	}
 	http.NotFound(w, r)
