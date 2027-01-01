@@ -1,5 +1,9 @@
 # terraform-provider-gwifi
 
+[![CI](https://github.com/gitedmond/terraform-provider-gwifi/actions/workflows/ci.yml/badge.svg)](https://github.com/gitedmond/terraform-provider-gwifi/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/gitedmond/terraform-provider-gwifi)](https://github.com/gitedmond/terraform-provider-gwifi/releases/latest)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue)](LICENSE)
+
 **Pure-Go Terraform & OpenTofu provider (Protocol v6) for Google Wifi and Nest Wifi.**
 
 > Sister project to [`gwifi`](https://github.com/gitedmond/google-wifi-api) and [`apkgrpc`](https://github.com/gitedmond/apkgrpc). Zero Python required at runtime — compiles to a single native binary speaking Google Home's Foyer REST v2 and HTTP/2 Proto3 gRPC APIs directly.
