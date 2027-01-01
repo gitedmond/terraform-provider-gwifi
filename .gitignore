@@ -1,0 +1,25 @@
+# Binaries & build outputs
+terraform-provider-gwifi
+terraform-provider-gwifi.exe
+*.exe
+dist/
+coverage.out
+
+# Terraform / OpenTofu state & local caches — NEVER commit
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+.terraformrc
+terraform.rc
+
+# Local credentials & scratch
+config.json
+.env
+work/
+tmp/
